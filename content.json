@@ -191,6 +191,37 @@
     ],
     "tools": [
       {
+        "id": "osiris-stem-separation",
+        "title": "OSS — Osiris Stem Separation",
+        "problem": "Cloud stem splitters throttle file sizes, compress audio, or lock batch exports behind subscriptions.",
+        "solution": "Open-source, local-first Windows desktop app that separates tracks into 2, 4, or 6 stems on your own GPU/CPU with native DAW drag-and-drop.",
+        "features": [
+          "Local AI separation (2, 4, or 6 stems via Demucs) with CUDA GPU acceleration and CPU fallback",
+          "Sample-accurate multi-track Web Audio player with per-stem WaveSurfer.js waveforms, Mute/Solo, and master controls",
+          "Automatic BPM & Key detection via librosa, baked into export filenames",
+          "Native stem drag-and-drop straight to Desktop, Explorer, or any DAW (FL Studio, Ableton, Reaper)",
+          "Batch import queue and organized folder exports"
+        ],
+        "tech": "Electron · React · TypeScript · FastAPI · Demucs · WaveSurfer.js",
+        "github_url": "https://github.com/usssi/osiris-stem-separation",
+        "status": "available"
+      },
+      {
+        "id": "airtransfer",
+        "title": "AirTransfer",
+        "problem": "Moving photos, videos, and files between iPhone and Windows PC usually requires cables, iTunes, or uploading to third-party clouds.",
+        "solution": "Lightweight, 100% offline portable Windows app that spins up a local Wi-Fi hotspot and serves a QR-connected transfer portal.",
+        "features": [
+          "Zero cables or internet: transfers stay strictly on your local Wi-Fi network",
+          "Auto-launches Windows Mobile Hotspot in the background via native Windows APIs",
+          "Two-scan QR workflow: scan once to join Wi-Fi, scan again to open the Safari upload portal",
+          "One-click Move to Downloads on PC for incoming iPhone photos, videos, and documents"
+        ],
+        "tech": "Windows Native APIs · HTML/JS · Local Wi-Fi Hotspot · Portable .exe",
+        "github_url": "https://github.com/usssi/AirTransferTool",
+        "status": "available"
+      },
+      {
         "id": "audio-transcriber",
         "title": "Customer Feedback Audio Tool",
         "description": "Transcribes and organizes customer feedback audios by question. Reduced a full day of manual analysis to a few hours.",

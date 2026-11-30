@@ -43,7 +43,7 @@
 
     <div class="divider"></div>
 
-    <section class="tools-section" id="tools-section">
+    <section class="tools-section" id="tools">
       <p class="section-label">Tools & AI</p>
       <h2>Things I've built to remove friction</h2>
       <p class="lead">Small tools that solve real problems. Each one ships with a README.</p>
@@ -99,15 +99,28 @@
 
       document.getElementById('tools-list').innerHTML = games_page.tools.map(t => {
         const hasGithub = t.github_url && !t.github_url.startsWith('PEGAR') && t.github_url !== '';
+        const hasBreakdown = t.problem && t.solution;
+        const featuresHtml = Array.isArray(t.features) && t.features.length
+          ? `<ul class="tool-card__features">${t.features.map(f => `<li>${f}</li>`).join('')}</ul>`
+          : '';
+        const bodyHtml = hasBreakdown
+          ? `
+            <div class="tool-card__breakdown">
+              <p class="tool-card__row"><span class="tool-card__label">Problem</span> ${t.problem}</p>
+              <p class="tool-card__row"><span class="tool-card__label">Solution</span> ${t.solution}</p>
+            </div>
+            ${featuresHtml}
+          `
+          : `<p class="tool-card__desc">${t.description}</p>`;
         return `
           <div class="tool-card" id="tool-${t.id}">
             <div class="tool-card__body">
               <div class="tool-card__title">${t.title}</div>
-              <p class="tool-card__desc">${t.description}</p>
+              ${bodyHtml}
               <div class="tool-card__tech">${t.tech}</div>
             </div>
             ${hasGithub
-              ? `<a href="${t.github_url}" target="_blank" rel="noopener" class="btn btn--ghost">GitHub <span class="arrow">→</span></a>`
+              ? `<a href="${t.github_url}" target="_blank" rel="noopener" class="btn btn--ghost tool-card__action">GitHub <span class="arrow">→</span></a>`
               : `<span class="tool-coming-soon">README coming soon</span>`
             }
           </div>
