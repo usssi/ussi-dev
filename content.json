@@ -14,6 +14,8 @@
     "linkedin": "https://linkedin.com/in/joaquin-driussi",
     "github": "https://github.com/usssi",
     "itchio": "https://ussi.itch.io",
+    "artstation": "https://ussi.artstation.com",
+    "instagram": "https://www.instagram.com/___ussi",
     "photo": "images/hero_portrait.webp",
     "cv_video": "cv/Joaquin_Driussi_CV_Video_Producer.pdf",
     "cv_games": "cv/Joaquin_Driussi_CV_Unity_Technical_Game_Design.pdf"
@@ -185,15 +187,15 @@
         ],
         "media": [
           {
-            "src": "images/games/superdungeon-lighting-rework.png",
+            "src": "images/games/superdungeon-lighting-rework.webp",
             "caption": "Before & after real-time URP 2D lighting rework"
           },
           {
-            "src": "images/games/superdungeon-lighting-demo.gif",
+            "src": "images/games/superdungeon-lighting-demo.webp",
             "caption": "Dynamic 2D lights, godrays & shadow casters"
           },
           {
-            "src": "images/games/superdungeon-eva-award.png",
+            "src": "images/games/superdungeon-eva-award.webp",
             "caption": "Best MPVP award at EVA 2022 (ADVA)"
           }
         ]
@@ -216,15 +218,15 @@
         ],
         "media": [
           {
-            "src": "images/games/pee-prototype.gif",
+            "src": "images/games/pee-prototype.webp",
             "caption": "Rapid prototyping & diegetic world-space UI"
           },
           {
-            "src": "images/games/pee-level-medieval.png",
+            "src": "images/games/pee-level-medieval.webp",
             "caption": "Level 01 — Medieval Bathroom"
           },
           {
-            "src": "images/games/pee-level-bar.png",
+            "src": "images/games/pee-level-bar.webp",
             "caption": "Level 02 — Night Bar"
           }
         ]
@@ -247,15 +249,15 @@
         ],
         "media": [
           {
-            "src": "images/games/kalimba-mobile.png",
+            "src": "images/games/kalimba-mobile.webp",
             "caption": "Mobile rhythm gameplay prototype"
           },
           {
-            "src": "images/games/kalimba-rhythm.gif",
+            "src": "images/games/kalimba-rhythm.webp",
             "caption": "Sequencer-synced note spawning & kalimba UI"
           },
           {
-            "src": "images/games/kalimba-sheep.gif",
+            "src": "images/games/kalimba-sheep.webp",
             "caption": "Adaptive animal feedback & animations"
           }
         ]
@@ -298,7 +300,7 @@
   "contact_page": {
     "title": "Contact & Bio",
     "subtitle": "Based in Mendoza, Argentina — working remote worldwide.",
-    "photo": "images/ussi talent day eva joaquin driussi foto 2025.webp",
+    "photo": "images/bio_barcelona.webp",
     "bio": [
       "I started experimenting with Game Maker Studio at 15 in Mendoza, Argentina, and spent 10 years producing music and sound design before earning my Associate Degree in Video Game Development at Universidad de Mendoza (thesis grade 10/10).",
       "In games, I shipped SuperDungeon MegaCorp on Steam (Best MPVP at EVA 2022) with Golden Leaf Games and now lead Gear 6, a 6-person indie studio building a PC game for Steam. In content, I run end-to-end short-form video production and strategy, growing Lo-Fi Family Burgers organically from 4,200 to 16,700 followers with a 2M-view top reel."

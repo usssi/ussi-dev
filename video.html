@@ -7,12 +7,11 @@
   <meta name="description" content="Short-form video production and content strategy by Joaquín Driussi. Case study: Lo-Fi Family Burgers." />
   <link rel="canonical" href="https://ussi.dev/video" />
   <link rel="icon" href="favicon.ico" sizes="any" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <meta name="theme-color" content="#4A5C3F" />
+  <meta name="theme-color" content="#53BB84" />
   <link rel="stylesheet" href="style.css" />
   <style>
     /* Video reel player */
@@ -49,7 +48,7 @@
 
   <nav class="nav">
     <div class="nav__inner">
-      <a href="/" class="nav__logo">ussi</a>
+      <a href="/" class="nav__logo" aria-label="ussi home"><img src="images/ussi-logo.png" alt="ussi" class="nav__logo-img" /></a>
       <ul class="nav__links">
         <li><a href="/video" class="nav__link nav__link--active">Video</a></li>
         <li><a href="/games" class="nav__link">Games</a></li>
@@ -110,6 +109,7 @@
 
   <footer id="site-footer"><p></p></footer>
 
+  <script src="social-icons.js"></script>
   <script>
     const EYE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;opacity:0.85;flex-shrink:0;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
     const PLAY_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:36px;height:36px;opacity:0.3"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>`;
@@ -180,8 +180,8 @@
       // Contact
       document.getElementById('contact-links').innerHTML = `
         <a href="/contact" class="btn btn--primary" id="contact-page-link">Contact &amp; Bio</a>
-        ${hero.cv_video ? `<a href="${hero.cv_video}" download class="btn btn--outline" id="contact-cv">Download CV (PDF)</a>` : ''}
-        <a href="${hero.linkedin}" target="_blank" rel="noopener" class="btn btn--outline" id="contact-linkedin">LinkedIn</a>
+        ${hero.cv_video ? `<a href="${hero.cv_video}" target="_blank" rel="noopener" class="btn btn--outline" id="contact-cv">View CV (PDF)</a>` : ''}
+        ${renderSocialIconLinks(hero, ['linkedin', 'github', 'itchio', 'artstation', 'instagram'])}
       `;
 
       document.querySelector('#site-footer p').textContent = `© ${new Date().getFullYear()} ${hero.name} · ${hero.location}`;

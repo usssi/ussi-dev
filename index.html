@@ -7,19 +7,18 @@
   <meta name="description" content="Portfolio of Joaquín Driussi — Short-Form Video Producer and Game Developer based in Mendoza, Argentina." />
   <link rel="canonical" href="https://ussi.dev/" />
   <link rel="icon" href="favicon.ico" sizes="any" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <meta name="theme-color" content="#4A5C3F" />
+  <meta name="theme-color" content="#53BB84" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
   <nav class="nav" id="main-nav">
     <div class="nav__inner">
-      <a href="/" class="nav__logo">ussi</a>
+      <a href="/" class="nav__logo" aria-label="ussi home"><img src="images/ussi-logo.png" alt="ussi" class="nav__logo-img" /></a>
       <ul class="nav__links">
         <li><a href="/video" class="nav__link" id="nav-video">Video</a></li>
         <li><a href="/games" class="nav__link" id="nav-games">Games</a></li>
@@ -66,6 +65,7 @@
 
   <footer id="site-footer"><p></p></footer>
 
+  <script src="social-icons.js"></script>
   <script>
     // Minimal SVG icons — no emojis
     const ICONS = {
@@ -140,8 +140,7 @@
 
       document.getElementById('contact-links').innerHTML = `
         <a href="/contact" class="btn btn--primary" id="strip-contact">Contact &amp; Bio</a>
-        <a href="${hero.linkedin}" target="_blank" rel="noopener" class="btn btn--outline" id="strip-linkedin">LinkedIn</a>
-        <a href="${hero.github}" target="_blank" rel="noopener" class="btn btn--outline" id="strip-github" style="border-color:var(--border);color:var(--ink-muted)">GitHub</a>
+        ${renderSocialIconLinks(hero, ['linkedin', 'github', 'itchio', 'artstation', 'instagram'])}
       `;
 
       document.querySelector('#site-footer p').textContent = `© ${new Date().getFullYear()} ${hero.name} · ${hero.location}`;

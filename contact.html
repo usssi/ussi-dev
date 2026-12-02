@@ -7,19 +7,18 @@
   <meta name="description" content="Contact, bio, links, and downloadable CVs for Joaquín Driussi (ussi)." />
   <link rel="canonical" href="https://ussi.dev/contact" />
   <link rel="icon" href="favicon.ico" sizes="any" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <meta name="theme-color" content="#4A5C3F" />
+  <meta name="theme-color" content="#53BB84" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
   <nav class="nav">
     <div class="nav__inner">
-      <a href="/" class="nav__logo">ussi</a>
+      <a href="/" class="nav__logo" aria-label="ussi home"><img src="images/ussi-logo.png" alt="ussi" class="nav__logo-img" /></a>
       <ul class="nav__links">
         <li><a href="/video" class="nav__link">Video</a></li>
         <li><a href="/games" class="nav__link">Games</a></li>
@@ -38,18 +37,31 @@
 
   <main class="container">
     <div class="contact-layout">
-      <article class="contact-bio-card">
-        <div class="contact-bio__header">
-          <img id="bio-photo" src="images/ussi talent day eva joaquin driussi foto 2025.webp" alt="Joaquín Driussi" class="contact-bio__photo" />
-          <div>
-            <p class="section-label">Bio</p>
-            <h2 id="bio-name">Joaquín Driussi (ussi)</h2>
+      <div class="contact-main">
+        <article class="contact-bio-card">
+          <div class="contact-bio__header">
+            <img id="bio-photo" src="images/bio_barcelona.webp" alt="Joaquín Driussi" class="contact-bio__photo" />
+            <div>
+              <p class="section-label">Bio</p>
+              <h2 id="bio-name">Joaquín Driussi (ussi)</h2>
+            </div>
           </div>
+          <div class="contact-bio__text" id="bio-text"></div>
+        </article>
+
+        <div class="contact-box">
+          <h3>Resume / CV</h3>
+          <p class="contact-box__sub">Pick the track that fits your role.</p>
+          <div class="cv-downloads" id="cv-downloads"></div>
         </div>
-        <div class="contact-bio__text" id="bio-text"></div>
-      </article>
+      </div>
 
       <aside class="contact-panel">
+        <div class="contact-box">
+          <h3>Links</h3>
+          <div class="social-links-list" id="social-links"></div>
+        </div>
+
         <div class="contact-box">
           <h3>Direct email</h3>
           <p class="contact-box__sub">Click to copy — no mail app required.</p>
@@ -59,23 +71,13 @@
           </div>
           <p class="copy-feedback" id="copy-feedback" aria-live="polite">Copied to clipboard</p>
         </div>
-
-        <div class="contact-box">
-          <h3>Links</h3>
-          <div class="social-links-list" id="social-links"></div>
-        </div>
-
-        <div class="contact-box">
-          <h3>Resume / CV</h3>
-          <p class="contact-box__sub">Pick the track that fits your role.</p>
-          <div class="cv-downloads" id="cv-downloads"></div>
-        </div>
       </aside>
     </div>
   </main>
 
   <footer id="site-footer"><p></p></footer>
 
+  <script src="social-icons.js"></script>
   <script>
     async function copyText(text) {
       if (navigator.clipboard && window.isSecureContext) {
@@ -132,18 +134,10 @@
         }
       });
 
-      const links = [
-        { label: 'LinkedIn', hint: 'linkedin.com/in/joaquin-driussi', url: hero.linkedin },
-        { label: 'GitHub', hint: 'github.com/usssi', url: hero.github },
-        { label: 'itch.io', hint: 'ussi.itch.io', url: hero.itchio }
-      ].filter(l => l.url);
-
-      document.getElementById('social-links').innerHTML = links.map(l => `
-        <a href="${l.url}" target="_blank" rel="noopener" class="social-link-item">
-          <strong>${l.label}</strong>
-          <span>${l.hint} →</span>
-        </a>
-      `).join('');
+      document.getElementById('social-links').innerHTML = renderSocialRows(
+        hero,
+        ['linkedin', 'github', 'itchio', 'artstation', 'instagram']
+      );
 
       const cvs = [
         { label: 'CV — Video & Content Producer (PDF)', url: hero.cv_video, primary: true },
@@ -151,7 +145,7 @@
       ].filter(c => c.url);
 
       document.getElementById('cv-downloads').innerHTML = cvs.map(c => `
-        <a href="${c.url}" download class="btn ${c.primary ? 'btn--primary' : 'btn--outline'}">${c.label}</a>
+        <a href="${c.url}" target="_blank" rel="noopener" class="btn ${c.primary ? 'btn--primary' : 'btn--outline'}">${c.label}</a>
       `).join('');
 
       document.querySelector('#site-footer p').textContent = `© ${new Date().getFullYear()} ${hero.name} · ${hero.location}`;

@@ -7,19 +7,18 @@
   <meta name="description" content="Game development and tools by Joaquín Driussi. Gear 6, SuperDungeon MegaCorp, Pee to the Future, Kalimba Ranch Keeper." />
   <link rel="canonical" href="https://ussi.dev/games" />
   <link rel="icon" href="favicon.ico" sizes="any" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <meta name="theme-color" content="#4A5C3F" />
+  <meta name="theme-color" content="#53BB84" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
   <nav class="nav">
     <div class="nav__inner">
-      <a href="/" class="nav__logo">ussi</a>
+      <a href="/" class="nav__logo" aria-label="ussi home"><img src="images/ussi-logo.png" alt="ussi" class="nav__logo-img" /></a>
       <ul class="nav__links">
         <li><a href="/video" class="nav__link">Video</a></li>
         <li><a href="/games" class="nav__link nav__link--active">Games</a></li>
@@ -73,6 +72,7 @@
     </div>
   </div>
 
+  <script src="social-icons.js"></script>
   <script>
     const BADGE_MAP = {
       'Current project': 'badge--current',
@@ -181,9 +181,8 @@
 
       document.getElementById('contact-links').innerHTML = `
         <a href="/contact" class="btn btn--primary" id="contact-page-link">Contact &amp; Bio</a>
-        ${hero.cv_games ? `<a href="${hero.cv_games}" download class="btn btn--outline" id="contact-cv">Download CV (PDF)</a>` : ''}
-        <a href="${hero.github}" target="_blank" rel="noopener" class="btn btn--outline" id="contact-github">GitHub</a>
-        <a href="${hero.linkedin}" target="_blank" rel="noopener" class="btn btn--outline" id="contact-linkedin">LinkedIn</a>
+        ${hero.cv_games ? `<a href="${hero.cv_games}" target="_blank" rel="noopener" class="btn btn--outline" id="contact-cv">View CV (PDF)</a>` : ''}
+        ${renderSocialIconLinks(hero, ['github', 'itchio', 'artstation', 'linkedin', 'instagram'])}
       `;
 
       document.querySelector('#site-footer p').textContent = `© ${new Date().getFullYear()} ${hero.name} · ${hero.location}`;
