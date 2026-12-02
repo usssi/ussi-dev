@@ -155,20 +155,34 @@
     "projects": [
       {
         "id": "gear6",
-        "title": "Gear 6",
+        "title": "Gear 6 — Reach For The Mines",
         "type": "Current project",
         "period": "Feb 2026 – present",
-        "description": "PC incremental game for Steam. Leading a 6-person indie studio as Game Director: design, rapid gameplay prototyping, game feel/juice, audio implementation and pre-launch content.",
-        "status": "In development — targeted Steam release 2027",
-        "external_url": "https://gear-6.itch.io/",
+        "description": "Incremental mining clicker for PC (Steam) by Gear 6, a 6-person indie studio in Mendoza, Argentina. Descend into ancient mines, extract & process gems, navigate upgrade trees, and rebuild a village from ruin. Leading as Game Director: design, rapid gameplay prototyping, game feel/juice, audio implementation, and pre-launch content.",
+        "status": "In development — Demo v0.2 live on itch.io · Targeted Steam release 2027",
+        "external_url": "https://gear-6.itch.io/reach-for-the-mines",
         "external_label": "Play on itch.io",
         "tags": [
           "Unity",
           "C#",
           "Game Design",
-          "Prototyping"
+          "Prototyping",
+          "Incremental"
         ],
-        "media": []
+        "media": [
+          {
+            "src": "images/games/gear6-cover.webp",
+            "caption": "Reach For The Mines — key art & title"
+          },
+          {
+            "src": "images/games/gear6-village.webp",
+            "caption": "Village hub & mine entrance"
+          },
+          {
+            "src": "images/games/gear6-mining.webp",
+            "caption": "Top-down mining gameplay & resource gathering"
+          }
+        ]
       },
       {
         "id": "superdungeon",
