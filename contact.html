@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact & Bio — Joaquín Driussi</title>
+  <meta name="description" content="Contact, bio, links, and downloadable CVs for Joaquín Driussi (ussi)." />
+  <link rel="canonical" href="https://ussi.dev/contact" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#4A5C3F" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="/" class="nav__logo">ussi</a>
+      <ul class="nav__links">
+        <li><a href="/video" class="nav__link">Video</a></li>
+        <li><a href="/games" class="nav__link">Games</a></li>
+        <li><a href="/contact" class="nav__link nav__link--active">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="section-label">About & Contact</p>
+      <h1 id="page-title">Contact & Bio</h1>
+      <p class="lead" id="page-subtitle"></p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="contact-layout">
+      <article class="contact-bio-card">
+        <div class="contact-bio__header">
+          <img id="bio-photo" src="images/ussi talent day eva joaquin driussi foto 2025.webp" alt="Joaquín Driussi" class="contact-bio__photo" />
+          <div>
+            <p class="section-label">Bio</p>
+            <h2 id="bio-name">Joaquín Driussi (ussi)</h2>
+          </div>
+        </div>
+        <div class="contact-bio__text" id="bio-text"></div>
+      </article>
+
+      <aside class="contact-panel">
+        <div class="contact-box">
+          <h3>Direct email</h3>
+          <p class="contact-box__sub">Click to copy — no mail app required.</p>
+          <div class="email-copy-row">
+            <span class="email-copy-row__addr" id="email-addr"></span>
+            <button type="button" class="copy-btn" id="copy-email-btn">Copy</button>
+          </div>
+          <p class="copy-feedback" id="copy-feedback" aria-live="polite">Copied to clipboard</p>
+        </div>
+
+        <div class="contact-box">
+          <h3>Links</h3>
+          <div class="social-links-list" id="social-links"></div>
+        </div>
+
+        <div class="contact-box">
+          <h3>Resume / CV</h3>
+          <p class="contact-box__sub">Pick the track that fits your role.</p>
+          <div class="cv-downloads" id="cv-downloads"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="site-footer"><p></p></footer>
+
+  <script>
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+
+    async function loadContent() {
+      const res = await fetch('content.json');
+      const data = await res.json();
+      const { hero, contact_page } = data;
+
+      document.getElementById('page-title').textContent = contact_page.title;
+      document.getElementById('page-subtitle').textContent = contact_page.subtitle;
+
+      const photoEl = document.getElementById('bio-photo');
+      if (contact_page.photo) {
+        photoEl.src = contact_page.photo;
+        photoEl.alt = hero.name;
+      }
+      document.getElementById('bio-name').textContent = `${hero.name} (ussi)`;
+      document.getElementById('bio-text').innerHTML = (contact_page.bio || [])
+        .map(p => `<p>${p}</p>`)
+        .join('');
+
+      document.getElementById('email-addr').textContent = hero.email;
+      const copyBtn = document.getElementById('copy-email-btn');
+      const feedback = document.getElementById('copy-feedback');
+      let feedbackTimer = null;
+
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await copyText(hero.email);
+          copyBtn.textContent = 'Copied';
+          copyBtn.classList.add('is-copied');
+          feedback.classList.add('is-visible');
+          clearTimeout(feedbackTimer);
+          feedbackTimer = setTimeout(() => {
+            copyBtn.textContent = 'Copy';
+            copyBtn.classList.remove('is-copied');
+            feedback.classList.remove('is-visible');
+          }, 2200);
+        } catch (err) {
+          console.error('Copy failed:', err);
+        }
+      });
+
+      const links = [
+        { label: 'LinkedIn', hint: 'linkedin.com/in/joaquin-driussi', url: hero.linkedin },
+        { label: 'GitHub', hint: 'github.com/usssi', url: hero.github },
+        { label: 'itch.io', hint: 'ussi.itch.io', url: hero.itchio }
+      ].filter(l => l.url);
+
+      document.getElementById('social-links').innerHTML = links.map(l => `
+        <a href="${l.url}" target="_blank" rel="noopener" class="social-link-item">
+          <strong>${l.label}</strong>
+          <span>${l.hint} →</span>
+        </a>
+      `).join('');
+
+      const cvs = [
+        { label: 'CV — Video & Content Producer (PDF)', url: hero.cv_video, primary: true },
+        { label: 'CV — Unity & Technical Game Design (PDF)', url: hero.cv_games, primary: false }
+      ].filter(c => c.url);
+
+      document.getElementById('cv-downloads').innerHTML = cvs.map(c => `
+        <a href="${c.url}" download class="btn ${c.primary ? 'btn--primary' : 'btn--outline'}">${c.label}</a>
+      `).join('');
+
+      document.querySelector('#site-footer p').textContent = `© ${new Date().getFullYear()} ${hero.name} · ${hero.location}`;
+      document.title = `${contact_page.title} — ${hero.name}`;
+    }
+
+    loadContent().catch(e => console.error('content.json error:', e));
+  </script>
+</body>
+</html>
+

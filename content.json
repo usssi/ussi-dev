@@ -1,5 +1,5 @@
 {
-  "_instructions": "CMS de ussi.dev. Editá los valores y subí a GitHub. Para videos: poné el MP4 en la carpeta videos/ y referenciá como 'videos/reel1.mp4'. Para imágenes: carpeta images/.",
+  "_instructions": "CMS de ussi.dev. Editá los valores y subí a GitHub. Para videos: poné el MP4 en la carpeta videos/ y referenciá como 'videos/reel1.mp4'. Para imágenes: carpeta images/. Para CVs: carpeta cv/.",
   "site": {
     "title": "Joaquín Driussi",
     "description": "Short-Form Video Producer & Game Developer. Portfolio of Joaquín Driussi.",
@@ -7,37 +7,40 @@
   },
   "hero": {
     "name": "Joaquín Driussi",
-    "tagline": "Short-Form Video Producer, Content Strategy & AI Workflows",
-    "subtagline": "I grow audiences and tell stories that move people.",
+    "tagline": "Short-Form Video Producer, Content Strategy & Game Developer",
+    "subtagline": "I grow audiences and build games & tools that remove friction.",
     "location": "Mendoza, Argentina — remote",
     "email": "driussijoaquin@gmail.com",
     "linkedin": "https://linkedin.com/in/joaquin-driussi",
     "github": "https://github.com/usssi",
-    "photo": "images/hero_portrait.webp"
+    "itchio": "https://ussi.itch.io",
+    "photo": "images/hero_portrait.webp",
+    "cv_video": "cv/Joaquin_Driussi_CV_Video_Producer.pdf",
+    "cv_games": "cv/Joaquin_Driussi_CV_Unity_Technical_Game_Design.pdf"
   },
   "cards": [
     {
       "id": "video",
       "title": "Video & Content",
       "description": "Short-form video, content strategy, audience growth.",
-      "stat": "3,700 → 14,500 followers · 1.1M views/month",
-      "link": "video.html",
+      "stat": "4,200 → 16,700 followers · 2M top reel",
+      "link": "/video",
       "cta": "See work"
     },
     {
       "id": "games",
       "title": "Games",
       "description": "Indie game development, prototyping, Steam releases.",
-      "stat": "Gear 6 (Next Fest Feb 2027) · SuperDungeon MegaCorp",
-      "link": "games.html",
+      "stat": "Gear 6 (Steam 2027) · SuperDungeon MegaCorp",
+      "link": "/games",
       "cta": "See games"
     },
     {
       "id": "tools",
       "title": "Tools & AI",
-      "description": "Automation tools and AI workflows that remove friction.",
-      "stat": "Feedback audio tool: 1 day of analysis → a few hours",
-      "link": "games.html#tools",
+      "description": "Open-source desktop & workflow tools that remove friction.",
+      "stat": "Local stem splitter · Offline iPhone-PC transfer",
+      "link": "/games#tools",
       "cta": "See tools"
     }
   ],
@@ -52,22 +55,22 @@
       "stats": [
         {
           "label": "Followers",
-          "value": "3,700 → 14,500",
+          "value": "4,200 → 16,700",
           "note": "organic, no paid ads"
+        },
+        {
+          "label": "Top reel",
+          "value": "2M views",
+          "note": "organic reach"
         },
         {
           "label": "Monthly views",
           "value": "1.1M",
-          "note": "last 30 days"
+          "note": "peak month"
         },
         {
           "label": "Monthly viewers",
           "value": "500K",
-          "note": ""
-        },
-        {
-          "label": "Top reel",
-          "value": "521K views",
           "note": ""
         },
         {
@@ -77,16 +80,23 @@
         },
         {
           "label": "Google reviews",
-          "value": "120 → 210",
-          "note": "in one month"
+          "value": "120 → 228",
+          "note": "Google Maps"
         }
       ],
       "attribution_note": "In the same months content went live, daily sales grew from ~30 to 100–150 burgers. Customers regularly cite Instagram when asked how they found the place.",
       "reels": [
         {
+          "video_file": "videos/reel5.mp4",
+          "instagram_url": "https://www.instagram.com/reels/Dfvu_KrOaQO/",
+          "views": "2M",
+          "title": "3 years later",
+          "highlight": "Storytelling & nostalgia: revisited a 3-year milestone to connect with both longtime regulars and new viewers, driving 2M organic views."
+        },
+        {
           "video_file": "videos/reel1.mp4",
           "instagram_url": "https://www.instagram.com/lofi_family/reel/DbO85zgMVRR/",
-          "views": "521K",
+          "views": "550K",
           "title": "The burger smash challenge",
           "highlight": "Trend hijacking: matched a viral audio format to native content, reaching a mass audience far outside the existing fanbase in a single post."
         },
@@ -139,14 +149,15 @@
   "games_page": {
     "title": "Games & Tools",
     "subtitle": "Game developer, studio founder, and builder of tools that make teams faster.",
+    "more_games_url": "https://ussi.itch.io",
     "projects": [
       {
         "id": "gear6",
         "title": "Gear 6",
         "type": "Current project",
         "period": "Feb 2026 – present",
-        "description": "PC incremental game for Steam. Leading a 6-person indie studio as Game Director: design, prototyping, audio, tools and pre-launch content.",
-        "status": "Demo at Steam Next Fest, Feb 22 – Mar 1, 2027",
+        "description": "PC incremental game for Steam. Leading a 6-person indie studio as Game Director: design, rapid gameplay prototyping, game feel/juice, audio implementation and pre-launch content.",
+        "status": "In development — targeted Steam release 2027",
         "external_url": "https://gear-6.itch.io/",
         "external_label": "Play on itch.io",
         "tags": [
@@ -154,22 +165,68 @@
           "C#",
           "Game Design",
           "Prototyping"
-        ]
+        ],
+        "media": []
       },
       {
         "id": "superdungeon",
         "title": "SuperDungeon MegaCorp",
         "type": "Shipped",
         "period": "Jun 2022 – Jan 2024",
-        "description": "Designed and programmed core mechanics in Unreal Engine (C++ and Blueprints) on a 6-person team at Golden Leaf Games.",
-        "status": "Published on Steam",
+        "description": "Sokoban-like puzzle game built in Unity & C# with a 6-person team at Golden Leaf Games. Implemented the real-time URP 2D lighting system (2D Lights, Shadow Casters, reusable lighting assets), character customization + UI, and editor helpers for level designers.",
+        "status": "Published on Steam · Best MPVP at EVA 2022 (ADVA)",
         "external_url": "https://store.steampowered.com/app/1851010/SuperDungeon_MegaCorp/",
         "external_label": "View on Steam",
         "tags": [
-          "Unreal Engine",
-          "C++",
-          "Blueprints",
+          "Unity",
+          "C#",
+          "URP 2D Lights",
           "Steam"
+        ],
+        "media": [
+          {
+            "src": "images/games/superdungeon-lighting-rework.png",
+            "caption": "Before & after real-time URP 2D lighting rework"
+          },
+          {
+            "src": "images/games/superdungeon-lighting-demo.gif",
+            "caption": "Dynamic 2D lights, godrays & shadow casters"
+          },
+          {
+            "src": "images/games/superdungeon-eva-award.png",
+            "caption": "Best MPVP award at EVA 2022 (ADVA)"
+          }
+        ]
+      },
+      {
+        "id": "pee-to-the-future",
+        "title": "Pee to the Future",
+        "type": "Game Jam",
+        "period": "2023 · VGC Jam (7 days)",
+        "description": "Quirky first-person precision game built in Unity. Project Lead for a 9-person team: programmed core aiming and physics stream mechanics (C#), diegetic world-space UI, custom ShaderLab/HLSL post-processing ('drunk vision'), 3 levels, and adaptive music.",
+        "status": "Released on itch.io",
+        "external_url": "https://ussi.itch.io/pee-to-the-future",
+        "external_label": "Play on itch.io",
+        "tags": [
+          "Unity",
+          "C#",
+          "ShaderLab / HLSL",
+          "Diegetic UI",
+          "Audio"
+        ],
+        "media": [
+          {
+            "src": "images/games/pee-prototype.gif",
+            "caption": "Rapid prototyping & diegetic world-space UI"
+          },
+          {
+            "src": "images/games/pee-level-medieval.png",
+            "caption": "Level 01 — Medieval Bathroom"
+          },
+          {
+            "src": "images/games/pee-level-bar.png",
+            "caption": "Level 02 — Night Bar"
+          }
         ]
       },
       {
@@ -177,15 +234,30 @@
         "title": "Kalimba Ranch Keeper",
         "type": "Thesis project",
         "period": "2024",
-        "description": "Mobile rhythm game with advanced audio implementation in Unreal Engine 5. Thesis project, Universidad de Mendoza.",
-        "status": "Grade: 10/10",
+        "description": "Mobile rhythm game teaching music theory through interactive farm care, built in Unreal Engine 5. Developed Sequencer-synced note spawning, timing detection, progression logic (Blueprints), mobile UMG UI, and layered adaptive music.",
+        "status": "Grade: 10/10 — Universidad de Mendoza",
         "external_url": "",
         "external_label": "",
         "tags": [
           "UE5",
-          "Mobile",
-          "Audio",
-          "Rhythm game"
+          "Blueprints",
+          "Sequencer",
+          "Mobile UI",
+          "Audio"
+        ],
+        "media": [
+          {
+            "src": "images/games/kalimba-mobile.png",
+            "caption": "Mobile rhythm gameplay prototype"
+          },
+          {
+            "src": "images/games/kalimba-rhythm.gif",
+            "caption": "Sequencer-synced note spawning & kalimba UI"
+          },
+          {
+            "src": "images/games/kalimba-sheep.gif",
+            "caption": "Adaptive animal feedback & animations"
+          }
         ]
       }
     ],
@@ -220,15 +292,16 @@
         "tech": "Windows Native APIs · HTML/JS · Local Wi-Fi Hotspot · Portable .exe",
         "github_url": "https://github.com/usssi/AirTransferTool",
         "status": "available"
-      },
-      {
-        "id": "audio-transcriber",
-        "title": "Customer Feedback Audio Tool",
-        "description": "Transcribes and organizes customer feedback audios by question. Reduced a full day of manual analysis to a few hours.",
-        "tech": "Python",
-        "github_url": "",
-        "status": "available"
       }
+    ]
+  },
+  "contact_page": {
+    "title": "Contact & Bio",
+    "subtitle": "Based in Mendoza, Argentina — working remote worldwide.",
+    "photo": "images/ussi talent day eva joaquin driussi foto 2025.webp",
+    "bio": [
+      "I started experimenting with Game Maker Studio at 15 in Mendoza, Argentina, and spent 10 years producing music and sound design before earning my Associate Degree in Video Game Development at Universidad de Mendoza (thesis grade 10/10).",
+      "In games, I shipped SuperDungeon MegaCorp on Steam (Best MPVP at EVA 2022) with Golden Leaf Games and now lead Gear 6, a 6-person indie studio building a PC game for Steam. In content, I run end-to-end short-form video production and strategy, growing Lo-Fi Family Burgers organically from 4,200 to 16,700 followers with a 2M-view top reel."
     ]
   }
 }

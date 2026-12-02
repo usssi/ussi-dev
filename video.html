@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Video & Content — Joaquín Driussi</title>
   <meta name="description" content="Short-form video production and content strategy by Joaquín Driussi. Case study: Lo-Fi Family Burgers." />
+  <link rel="canonical" href="https://ussi.dev/video" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
@@ -48,11 +49,11 @@
 
   <nav class="nav">
     <div class="nav__inner">
-      <a href="index.html" class="nav__logo">ussi</a>
+      <a href="/" class="nav__logo">ussi</a>
       <ul class="nav__links">
-        <li><a href="video.html" class="nav__link nav__link--active">Video</a></li>
-        <li><a href="games.html" class="nav__link">Games</a></li>
-        <li><a href="mailto:" class="nav__link" id="nav-contact">Contact</a></li>
+        <li><a href="/video" class="nav__link nav__link--active">Video</a></li>
+        <li><a href="/games" class="nav__link">Games</a></li>
+        <li><a href="/contact" class="nav__link">Contact</a></li>
       </ul>
     </div>
   </nav>
@@ -119,7 +120,6 @@
       const { hero, video_page } = data;
       const cs = video_page.case_study;
 
-      document.querySelector('#nav-contact').href = 'mailto:' + hero.email;
       document.getElementById('page-title').textContent = video_page.title;
       document.getElementById('page-subtitle').textContent = video_page.subtitle;
       document.getElementById('cs-client').textContent = cs.client;
@@ -179,7 +179,8 @@
 
       // Contact
       document.getElementById('contact-links').innerHTML = `
-        <a href="mailto:${hero.email}" class="btn btn--primary" id="contact-email">Email me</a>
+        <a href="/contact" class="btn btn--primary" id="contact-page-link">Contact &amp; Bio</a>
+        ${hero.cv_video ? `<a href="${hero.cv_video}" download class="btn btn--outline" id="contact-cv">Download CV (PDF)</a>` : ''}
         <a href="${hero.linkedin}" target="_blank" rel="noopener" class="btn btn--outline" id="contact-linkedin">LinkedIn</a>
       `;
 
